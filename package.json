@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node polyfill-loader.js dev -p 5000",
+    "dev": "node polyfill-loader.js dev -p 5005",
     "build": "node polyfill-loader.js build",
     "start": "node polyfill-loader.js start -p 5000",
     "lint": "next lint",

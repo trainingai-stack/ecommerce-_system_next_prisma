@@ -6,18 +6,33 @@ import type { ProductFormState } from '@/utils/types';
 import prisma from '@/lib/prisma';
 import { ProductEditFormSchema, ProductFormSchema } from '@/utils/types';
 
-export const getAllProducts = async (data?: {
+export type ProductFilterParams = {
   category?: string | string[] | undefined;
   brand?: string | string[] | undefined;
-}) => {
+  minPrice?: string | string[] | undefined;
+  maxPrice?: string | string[] | undefined;
+  sort?: string | string[] | undefined;
+  search?: string | string[] | undefined;
+};
+
+export const getAllProducts = async (data?: ProductFilterParams) => {
   if (!data) {
-    return await prisma.product.findMany();
+    return await prisma.product.findMany({
+      include: { category: true }
+    });
   }
 
-  const { category, brand } = data;
+  const { category, brand, minPrice, maxPrice, sort, search } = data;
 
-  // If either category or brand is an array, return empty (or handle as needed)
-  if (Array.isArray(category) || Array.isArray(brand)) {
+  // If any param is an array, return empty (or handle as needed)
+  if (
+    Array.isArray(category) ||
+    Array.isArray(brand) ||
+    Array.isArray(minPrice) ||
+    Array.isArray(maxPrice) ||
+    Array.isArray(sort) ||
+    Array.isArray(search)
+  ) {
     return [];
   }
 
@@ -25,10 +40,7 @@ export const getAllProducts = async (data?: {
     // Build the where clause dynamically
     const where: Record<string, unknown> = {};
 
-    if (category) {
-      // Find the category by title (case-insensitive)
-      // Since SQLite doesn't support case-insensitive collation in Prisma,
-      // we'll fetch all categories and filter in memory for case-insensitive match
+    if (category && category !== 'all') {
       const allCategories = await prisma.category.findMany();
       const foundCategory = allCategories.find(
         (cat) => cat.title.toLowerCase() === category.toLowerCase()
@@ -41,11 +53,67 @@ export const getAllProducts = async (data?: {
       where.categoryId = foundCategory.id;
     }
 
-    if (brand) {
+    if (brand && brand !== 'all') {
       where.brand = brand;
     }
 
-    return await prisma.product.findMany({ where });
+    if (minPrice || maxPrice) {
+      where.price = {};
+      if (minPrice) {
+        (where.price as Record<string, number>).gte = parseFloat(minPrice);
+      }
+      if (maxPrice) {
+        (where.price as Record<string, number>).lte = parseFloat(maxPrice);
+      }
+    }
+
+    if (search && search.trim()) {
+      where.OR = [
+        {
+          title: {
+            contains: search
+          }
+        },
+        {
+          description: {
+            contains: search
+          }
+        },
+        {
+          brand: {
+            contains: search
+          }
+        }
+      ];
+    }
+
+    // Build orderBy
+    let orderBy: Record<string, string> = {};
+    switch (sort) {
+      case 'price_asc':
+        orderBy = { price: 'asc' };
+        break;
+      case 'price_desc':
+        orderBy = { price: 'desc' };
+        break;
+      case 'newest':
+        orderBy = { createdAt: 'desc' };
+        break;
+      case 'name_asc':
+        orderBy = { title: 'asc' };
+        break;
+      case 'name_desc':
+        orderBy = { title: 'desc' };
+        break;
+      default:
+        orderBy = { createdAt: 'desc' };
+    }
+
+    return await prisma.product.findMany({
+      where,
+      orderBy,
+      include: { category: true }
+    });
   } catch (error) {
     console.error('Error while fetching products:', error);
     return [];

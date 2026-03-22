@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 
+// Apply localStorage polyfix before anything else
+import '@/lib/localStorage-polyfill';
+
 import { Roboto, Actor } from 'next/font/google';
 import '@/styles/index.css';
 import { Toaster } from 'sonner';

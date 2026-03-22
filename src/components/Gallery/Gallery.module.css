@@ -1,0 +1,57 @@
+.wrapper {
+  width: 320px;
+
+  figure {
+    position: relative;
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background-color: hsl(184.5deg 63.6% 36.7% / 0.3);
+      color: var(--color-gray-light);
+      display: none;
+      place-content: center;
+    }
+
+    &:hover .overlay {
+      display: grid;
+    }
+  }
+
+  button {
+    text-align: center;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    display: block;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+
+    &:focus {
+      outline-offset: 2px;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+}
+
+.grid {
+  --gutter: 10px;
+
+  margin-top: var(--gutter);
+
+  button {
+    position: relative;
+
+    &[aria-current='true']::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--color-secondary);
+    }
+  }
+}

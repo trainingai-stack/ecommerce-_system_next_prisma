@@ -1,0 +1,37 @@
+.grid {
+  max-width: 75rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+
+  @media (max-width: 48rem) {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  @media (max-width: 30rem) {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    padding: var(--space-m);
+  }
+}
+
+.main {
+  --setting-main-border-color: var(--color-gray-light);
+  --setting-main-border-size: 8px;
+
+  background-color: var(--color-white);
+  border-top: var(--setting-main-border-size) solid
+    var(--setting-main-border-color);
+  border-bottom: var(--setting-main-border-size) solid
+    var(--setting-main-border-color);
+  padding: var(--space-m-l);
+
+  h1 {
+    font-size: 2rem;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+}

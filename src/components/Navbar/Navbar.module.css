@@ -1,0 +1,10 @@
+.wrapper {
+  background-color: var(--color-white);
+}
+
+.navLinks {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-s-m);
+}

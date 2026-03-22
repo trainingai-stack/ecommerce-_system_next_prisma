@@ -1,0 +1,15 @@
+.wrapper {
+  border-top: 8px solid var(--color-primary);
+  background-color: var(--color-white);
+  color: var(--color-text-light);
+  margin-top: auto;
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  a {
+    --anchor-color: var(--color-secondary);
+    --anchor-hover-color: var(--color-text);
+  }
+}

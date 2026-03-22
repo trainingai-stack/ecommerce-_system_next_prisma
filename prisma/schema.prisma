@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  password  String
+  role      String    @default("USER")
+  address   String?
+  city      String?
+  country   String?
+  zipCode   String?
+  phone     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  orders    Order[]
+  products  Product[]
+
+  @@map("users")
+}
+
+model Product {
+  id           String    @id @default(cuid())
+  title        String
+  price        Float
+  description  String
+  brand        String
+  categoryId   String?
+  countInStock Int       @default(0)
+  images       Json
+  ownerId      String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  owner        User?     @relation(fields: [ownerId], references: [id])
+  category     Category? @relation(fields: [categoryId], references: [id])
+
+  @@map("products")
+}
+
+model Order {
+  id          String   @id @default(cuid())
+  number      String   @unique
+  createdAt   DateTime @default(now())
+  customerId  String?
+  products    Json
+  totalAmount Float
+  status      String   @default("NEW")
+  customer    User?    @relation(fields: [customerId], references: [id])
+
+  @@map("orders")
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  title    String
+  products Json
+  Product  Product[]
+
+  @@index([title])
+  @@map("categories")
+}

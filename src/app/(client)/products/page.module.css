@@ -1,0 +1,15 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 36px;
+
+  @media (max-width: 30rem) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.conditionStateSuggestion {
+  font-size: var(--step--1);
+  color: var(--color-text-light);
+  margin-top: 0.75em;
+}

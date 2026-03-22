@@ -1,0 +1,13 @@
+.wrapper {
+  display: none;
+
+  a[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  @media (min-width: 64rem) {
+    display: block;
+    margin-top: var(--space-l);
+  }
+}

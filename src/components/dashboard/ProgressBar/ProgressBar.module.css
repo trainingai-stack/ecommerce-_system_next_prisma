@@ -1,0 +1,25 @@
+.wrapper {
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'label value'
+    'bar bar';
+  gap: 4px;
+  display: grid;
+
+  [data-field='bar'] {
+    box-shadow: inset 0px 0px 0px 1px
+      var(--progress-bar-border-color, var(--color-admin-gray));
+    forced-color-adjust: none;
+    will-change: transform;
+    border-radius: 5px;
+    grid-area: bar;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  [data-field='fill'] {
+    background-color: var(--progress-bar-highlight-bg, var(--color-secondary));
+    height: 100%;
+  }
+}

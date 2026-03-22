@@ -1,0 +1,25 @@
+.wrapper {
+  font-family: Actor;
+  font-size: 2.5rem;
+
+  @media (max-width: 768px) {
+    margin-bottom: 32px;
+  }
+
+  a {
+    --anchor-color: var(--color-primary);
+    --anchor-hover-color: var(--color-text);
+
+    text-transform: none;
+
+    em {
+      color: var(--color-text);
+      text-transform: uppercase;
+      font-style: normal;
+
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+}

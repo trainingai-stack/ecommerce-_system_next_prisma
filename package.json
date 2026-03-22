@@ -1,0 +1,53 @@
+{
+  "name": "digiKIT",
+  "description": "An e-commerce website with Next.js 15.",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 5000",
+    "build": "next build",
+    "start": "next start -p 5000",
+    "lint": "next lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "format:all": "eslint src --ext .ts,.tsx --fix && prettier --write .",
+    "prisma:gen": "prisma generate",
+    "prisma:db": "npx prisma migrate dev",
+    "prisma:reset": "npx prisma migrate reset",
+    "seed": "npx tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.11.1",
+    "@t3-oss/env-nextjs": "^0.13.8",
+    "bcrypt": "^6.0.0",
+    "jose": "^6.0.11",
+    "lucide-react": "^0.536.0",
+    "next": "15.3.5",
+    "radix-ui": "^1.4.3",
+    "react": "^19.0.0",
+    "react-aria-components": "^1.10.1",
+    "react-dom": "^19.0.0",
+    "react-feather": "^2.0.10",
+    "react-markdown": "^10.1.0",
+    "sonner": "^2.0.7",
+    "uuid": "^11.1.0",
+    "zod": "^3.25.74"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@next/eslint-plugin-next": "^15.3.5",
+    "@types/bcrypt": "^5.0.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@typescript-eslint/eslint-plugin": "^8.35.1",
+    "@typescript-eslint/parser": "^8.35.1",
+    "eslint": "^9",
+    "eslint-config-next": "15.3.5",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "prettier": "^3.6.2",
+    "prisma": "^6.11.1",
+    "typescript": "^5"
+  }
+}

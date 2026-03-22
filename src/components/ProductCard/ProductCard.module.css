@@ -1,0 +1,42 @@
+.wrapper {
+  --product-card-p: var(--space-s);
+
+  display: block;
+  background-color: var(--color-gray-light);
+  border: 2px solid var(--color-gray-light);
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-primary);
+    transform: scale(1.01);
+  }
+}
+
+.cover {
+  display: grid;
+  place-content: center;
+  padding: var(--product-card-p);
+  padding-bottom: 0;
+}
+
+.content {
+  padding: var(--product-card-p);
+
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    color: var(--color-text);
+  }
+
+  p {
+    color: var(--color-text-light);
+
+    em {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--color-secondary);
+    }
+  }
+}

@@ -1,0 +1,27 @@
+.wrapper {
+  padding: var(--space-s-m);
+
+  h3 {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  li {
+    background-color: var(--sidebar-item-bg, transparent);
+
+    &[aria-current='page'] {
+      --sidebar-item-bg: var(--color-white);
+    }
+
+    a {
+      display: block;
+      padding: 16px;
+
+      &:hover {
+        color: var(--color-secondary);
+      }
+    }
+  }
+}

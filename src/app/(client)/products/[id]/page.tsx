@@ -2,9 +2,11 @@ import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 
 import { getProductById } from '@/actions/products';
+import { addToViewHistory } from '@/actions/viewHistory';
 import Gallery from '@/components/Gallery';
 import ProductAction from '@/components/ProductAction';
 import { TwoColsLayout } from '@/components/TwoColsLayout';
+import { verifySession } from '@/lib/session';
 import { formatCurrency } from '@/utils/formatters';
 
 import styles from './page.module.css';
@@ -31,9 +33,15 @@ export const generateMetadata = async ({ params }: SingleProductProps) => {
 const SingleProduct: React.FC<SingleProductProps> = async ({ params }) => {
   const { id } = await params;
   const product = await getProductById(id);
+  const session = await verifySession();
 
   if (!product) {
     return notFound();
+  }
+
+  // 记录浏览历史
+  if (session?.userId) {
+    await addToViewHistory(id);
   }
 
   const { images, title, price, description, countInStock } = product;

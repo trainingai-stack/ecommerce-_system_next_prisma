@@ -9,38 +9,43 @@ datasource db {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  name      String
-  email     String    @unique
-  password  String
-  role      String    @default("USER")
-  address   String?
-  city      String?
-  country   String?
-  zipCode   String?
-  phone     String?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  orders    Order[]
-  products  Product[]
+  id             String          @id @default(cuid())
+  name           String
+  email          String          @unique
+  password       String
+  role           String          @default("USER")
+  address        String?
+  city           String?
+  country        String?
+  zipCode        String?
+  phone          String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  orders         Order[]
+  products       Product[]
+  favorites      Favorite[]
+  viewHistory    ViewHistory[]
+  searchHistory  SearchHistory[]
 
   @@map("users")
 }
 
 model Product {
-  id           String    @id @default(cuid())
+  id           String          @id @default(cuid())
   title        String
   price        Float
   description  String
   brand        String
   categoryId   String?
-  countInStock Int       @default(0)
+  countInStock Int             @default(0)
   images       Json
   ownerId      String?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  owner        User?     @relation(fields: [ownerId], references: [id])
-  category     Category? @relation(fields: [categoryId], references: [id])
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  owner        User?           @relation(fields: [ownerId], references: [id])
+  category     Category?       @relation(fields: [categoryId], references: [id])
+  favorites    Favorite[]
+  viewHistory  ViewHistory[]
 
   @@map("products")
 }
@@ -66,4 +71,39 @@ model Category {
 
   @@index([title])
   @@map("categories")
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("favorites")
+}
+
+model ViewHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  viewedAt  DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("view_history")
+}
+
+model SearchHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  keyword   String
+  searchedAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("search_history")
 }

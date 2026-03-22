@@ -27,14 +27,14 @@ const createLocalStoragePolyfill = () => {
   };
 };
 
-// Apply polyfill only if localStorage exists but doesn't have the proper methods
+// Apply polyfill if localStorage doesn't exist or doesn't have the proper methods
 if (typeof globalThis !== 'undefined') {
   const hasLocalStorage = 'localStorage' in globalThis;
-  const hasBrokenLocalStorage = hasLocalStorage && typeof (globalThis as any).localStorage.getItem !== 'function';
+  const hasWorkingLocalStorage = hasLocalStorage && typeof (globalThis as unknown as { localStorage: { getItem?: unknown } }).localStorage?.getItem === 'function';
 
-  if (hasBrokenLocalStorage) {
+  if (!hasWorkingLocalStorage) {
     console.log('Applying localStorage polyfill to fix missing methods...');
-    (globalThis as any).localStorage = createLocalStoragePolyfill();
+    (globalThis as unknown as { localStorage: ReturnType<typeof createLocalStoragePolyfill> }).localStorage = createLocalStoragePolyfill();
   }
 }
 

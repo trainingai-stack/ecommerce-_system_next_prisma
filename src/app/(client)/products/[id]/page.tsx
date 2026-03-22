@@ -2,8 +2,10 @@ import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 
 import { getProductById } from '@/actions/products';
+import { addBrowseHistory } from '@/actions/shoppingGuide';
 import Gallery from '@/components/Gallery';
 import ProductAction from '@/components/ProductAction';
+import FavoriteButton from '@/components/FavoriteButton/FavoriteButton';
 import { TwoColsLayout } from '@/components/TwoColsLayout';
 import { formatCurrency } from '@/utils/formatters';
 
@@ -36,7 +38,9 @@ const SingleProduct: React.FC<SingleProductProps> = async ({ params }) => {
     return notFound();
   }
 
-  const { images, title, price, description, countInStock } = product;
+  await addBrowseHistory(id);
+
+  const { images, title, price, description, countInStock, brand } = product;
 
   return (
     <TwoColsLayout>
@@ -49,7 +53,15 @@ const SingleProduct: React.FC<SingleProductProps> = async ({ params }) => {
       </div>
 
       <div className={`flow ${styles.content}`}>
-        <h1>{title}</h1>
+        <div className={styles.header}>
+          <div>
+            {brand && <p className={styles.brand}>{brand}</p>}
+            <h1>{title}</h1>
+          </div>
+          <div className={styles.favoriteWrapper}>
+            <FavoriteButton productId={id} showText />
+          </div>
+        </div>
         <p className={styles.price}>
           $<em>{formatCurrency(price)}</em>
         </p>

@@ -1,17 +1,20 @@
 import { getAllCategories } from '@/actions/categories';
-import CategoryCard from '@/components/CategoryCard';
-import CategoryCardContainer from '@/components/CategoryCard/CategoryCardContainer';
+import { getAllBrands, getAllProducts } from '@/actions/products';
+import { getPriceRange } from '@/actions/shoppingGuide';
+import HomePage from './HomePage';
 
 export default async function Home() {
   const categories = await getAllCategories();
+  const brands = await getAllBrands();
+  const products = await getAllProducts();
+  const priceRange = await getPriceRange();
 
   return (
-    <div className="container region">
-      <CategoryCardContainer>
-        {categories.map((category) => (
-          <CategoryCard key={category.id} category={category} />
-        ))}
-      </CategoryCardContainer>
-    </div>
+    <HomePage
+      initialProducts={products}
+      categories={categories}
+      brands={brands}
+      priceRange={priceRange}
+    />
   );
 }

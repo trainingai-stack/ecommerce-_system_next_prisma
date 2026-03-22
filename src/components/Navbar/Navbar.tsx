@@ -7,6 +7,7 @@ import Brand from '../Brand';
 import LogoutButton from './LogoutButton';
 import styles from './Navbar.module.css';
 import CartIcon from '../CartIcon';
+import SearchBox from '../SearchBox/SearchBox';
 
 const Navbar = async () => {
   const session = await verifySession();
@@ -18,6 +19,10 @@ const Navbar = async () => {
       <div className="container region repel">
         <Brand />
 
+        <div className={styles.searchWrapper}>
+          <SearchBox placeholder="搜索商品、品牌..." />
+        </div>
+
         <ul role="list" className={styles.navLinks}>
           {userId ? (
             <>
@@ -26,6 +31,12 @@ const Navbar = async () => {
               </li>
               <li>
                 <Link href="/settings/orders">Orders</Link>
+              </li>
+              <li>
+                <Link href="/settings/browse-history">浏览历史</Link>
+              </li>
+              <li>
+                <Link href="/settings/favorites">我的收藏</Link>
               </li>
               {isAuthorized && (
                 <li>

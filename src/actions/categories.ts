@@ -1,6 +1,19 @@
 'use server';
 
-import type { FormState, ReturnedCategory } from '@/utils/types';
+import type { ReturnedCategory } from '@/utils/types';
+
+type FormState =
+  | {
+      errors?: {
+        title?: string[];
+        general?: string;
+      };
+      success?: boolean;
+      previousData?: {
+        title?: string;
+      };
+    }
+  | undefined;
 
 import prisma from '@/lib/prisma';
 import { CategoryFormSchema } from '@/utils/types';

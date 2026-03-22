@@ -2,9 +2,21 @@
   background-color: var(--color-white);
 }
 
+.searchWrapper {
+  flex: 1;
+  max-width: 400px;
+  margin: 0 32px;
+}
+
 .navLinks {
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: var(--space-s-m);
+}
+
+@media (max-width: 1024px) {
+  .searchWrapper {
+    display: none;
+  }
 }

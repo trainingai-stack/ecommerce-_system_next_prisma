@@ -9,20 +9,23 @@ datasource db {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  name      String
-  email     String    @unique
-  password  String
-  role      String    @default("USER")
-  address   String?
-  city      String?
-  country   String?
-  zipCode   String?
-  phone     String?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  orders    Order[]
-  products  Product[]
+  id             String          @id @default(cuid())
+  name           String
+  email          String          @unique
+  password       String
+  role           String          @default("USER")
+  address        String?
+  city           String?
+  country        String?
+  zipCode        String?
+  phone          String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  orders         Order[]
+  products       Product[]
+  favorites      Favorite[]
+  browseHistory    BrowseHistory[]
+  searchHistory SearchHistory[]
 
   @@map("users")
 }
@@ -41,6 +44,8 @@ model Product {
   updatedAt    DateTime  @updatedAt
   owner        User?     @relation(fields: [ownerId], references: [id])
   category     Category? @relation(fields: [categoryId], references: [id])
+  favorites    Favorite[]
+  browseHistory  BrowseHistory[]
 
   @@map("products")
 }
@@ -66,4 +71,37 @@ model Category {
 
   @@index([title])
   @@map("categories")
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
+
+  @@unique([userId, productId])
+  @@map("favorites")
+}
+
+model BrowseHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
+
+  @@map("browse_history")
+}
+
+model SearchHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  query     String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@map("search_history")
 }

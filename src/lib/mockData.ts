@@ -1,6 +1,9 @@
 import { PrismaClient } from '../generated/prisma';
+import bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
+
+const SALT_ROUNDS = 10;
 
 export const mockData = {
   users: [
@@ -564,9 +567,13 @@ export async function seedDatabase() {
       console.log(`✅ Created product: ${product.title}`);
     }
 
-    // Create admin user
+    // Create admin user with hashed password
+    const hashedPassword = await bcrypt.hash(mockData.users[0].password, SALT_ROUNDS);
     const adminUser = await prisma.user.create({
-      data: mockData.users[0]
+      data: {
+        ...mockData.users[0],
+        password: hashedPassword
+      }
     });
     console.log(`✅ Created admin user: ${adminUser.email}`);
 

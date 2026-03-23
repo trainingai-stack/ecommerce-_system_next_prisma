@@ -11,6 +11,9 @@ const Sidebar = () => {
       <li aria-current={currentPath === 'orders' ? 'page' : 'false'}>
         <Link href="/settings/orders">Orders</Link>
       </li>
+      <li aria-current={currentPath === 'history' ? 'page' : 'false'}>
+        <Link href="/settings/history">Browsing History</Link>
+      </li>
       <li aria-current={currentPath === 'profile' ? 'page' : 'false'}>
         <Link href="/settings/profile">Profile</Link>
       </li>

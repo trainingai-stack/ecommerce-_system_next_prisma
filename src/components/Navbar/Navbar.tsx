@@ -1,12 +1,13 @@
 import Link from 'next/link';
 
 import { checkAuthorization } from '@/actions/auth';
+import SearchBox from '@/components/SearchBox/SearchBox';
 import { verifySession } from '@/lib/session';
 
 import Brand from '../Brand';
+import CartIcon from '../CartIcon';
 import LogoutButton from './LogoutButton';
 import styles from './Navbar.module.css';
-import CartIcon from '../CartIcon';
 
 const Navbar = async () => {
   const session = await verifySession();
@@ -15,8 +16,13 @@ const Navbar = async () => {
 
   return (
     <header className={styles.wrapper}>
-      <div className="container region repel">
-        <Brand />
+      <div className={`container region ${styles.content}`}>
+        <div className={styles.leftSection}>
+          <Brand />
+          <div className={styles.searchWrapper}>
+            <SearchBox userId={userId} />
+          </div>
+        </div>
 
         <ul role="list" className={styles.navLinks}>
           {userId ? (
